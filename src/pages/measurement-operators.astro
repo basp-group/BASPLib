@@ -1,0 +1,22 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ContentTabs from '../components/ContentTabs.astro';
+import TabPanel from '../components/TabPanel.astro';
+import PHI from '../components/content/RI_measurment_operator.astro';
+import MROP from '../components/content/MROP.astro';
+import MRI from '../components/content/MRI_measurement_operator.astro';
+const tabs = [
+    { id: 'phi', label: 'RI classical measurement operator' },
+    { id: 'mrop', label: 'RI compressed measurement operator' },
+    { id: 'mri', label: 'MRI measurement operator' },
+];
+---
+
+<Layout title="Measurement Operators | BASPLib">
+    <header class="section-heading"><span class="eyebrow">Measurement models for computational imaging</span><h1>Fourier and compression models for computational imaging</h1></header>
+    <ContentTabs label="Measurement operators" tabs={tabs}>
+        <TabPanel id="phi"><PHI headingLevel="h2" /></TabPanel>
+        <TabPanel id="mrop"><MROP headingLevel="h2" /></TabPanel>
+        <TabPanel id="mri"><MRI headingLevel="h2" /></TabPanel>
+    </ContentTabs>
+</Layout>

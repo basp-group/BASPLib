@@ -1,136 +1,83 @@
 ---
-// src/components/Navigation.astro
+import { href, sectionFor } from '../lib/paths';
+const libraryLinks = [
+  { label: 'Home', path: '', section: 'home' },
+  { label: 'Imaging Algorithms', path: 'imaging-algorithms', section: 'imaging' },
+  { label: 'Forward Models', path: 'measurement-operators', section: 'operators' },
+  { label: 'Benchmarking', path: 'benchmarking', section: 'benchmarking' },
+];
+const currentSection = sectionFor(Astro.url.pathname);
+const active = (path: string) => libraryLinks.find(link => link.path === path)?.section === currentSection;
 ---
-
-<nav class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-md shadow-sm border-b border-slate-200 transition-all duration-300">
-    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-
-        <div class="flex items-center gap-10">
-            <a href="https://basp.site.hw.ac.uk/" class="flex items-center gap-3 group">
-                <img src="/images/logo/BASPLib_log.png" alt="BASP Logo" class="h-15 w-auto group-hover:scale-150 transition-transform duration-300" />
-                <span class="font-bold tracking-tight text-xl text-[#2F3E5E] hidden sm:block">
-
-                </span>
-            </a>
-
-            <div class="hidden md:flex items-center gap-8">
-                <a href="/" class="text-sm font-semibold text-slate-500 hover:text-[#CF9E5F] transition-colors tracking-wide py-2">HOME</a>
-
-                <div class="relative group">
-                    <button class="text-sm font-semibold text-slate-500 hover:text-[#CF9E5F] transition-colors tracking-wide flex items-center gap-1 py-2">
-                        ALGORITHMS
-                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-                    </button>
-                    <div class="absolute left-0 top-full mt-1 w-48 bg-white border border-slate-200 rounded-xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 overflow-hidden">
-                        <a href="/R2D2" class="flex items-center gap-3 px-4 py-3 hover:bg-slate-50 border-b border-slate-100">
-                            <img src="/images/R2D2.png" alt="R2D2" class="w-6 h-6 object-contain" />
-                            <span class="text-sm font-medium text-[#2F3E5E]">R2D2</span>
-                        </a>
-                        <a href="/AIRI" class="flex items-center gap-3 px-4 py-3 hover:bg-slate-50 border-b border-slate-100">
-                            <img src="/images/Chewbacca1_rmb.png" alt="AIRI" class="w-6 h-6 object-contain" />
-                            <span class="text-sm font-medium text-[#2F3E5E]">AIRI</span>
-                        </a>
-                        <a href="/SARA_family" class="flex items-center gap-3 px-4 py-3 hover:bg-slate-50 border-b border-slate-100">
-                            <img src="/images/Leia_uSARA_rmb.png" alt="SARA" class="w-6 h-6 object-contain" />
-                            <span class="text-sm font-medium text-[#2F3E5E]">SARA</span>
-                        </a>
-                        <a href="/EIRA" class="flex items-center gap-3 px-4 py-3 hover:bg-slate-50">
-                            <img src="/images/DarthVader.png" alt="EIRA" class="w-6 h-6 object-contain" />
-                            <span class="text-sm font-medium text-[#2F3E5E]">EIRA</span>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="relative group">
-                    <button class="text-sm font-semibold text-slate-500 hover:text-[#CF9E5F] transition-colors tracking-wide flex items-center gap-1 py-2">
-                        FUNCTIONALITIES
-                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-                    </button>
-                    <div class="absolute left-0 top-full mt-1 w-56 bg-white border border-slate-200 rounded-xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 overflow-hidden">
-                        <a href="/measurment_model" class="flex items-center gap-3 px-4 py-3 hover:bg-slate-50 border-b border-slate-100">
-                            <img src="/images/falcon3.png" alt="PHI & MROP" class="w-6 h-6 object-contain" />
-                            <span class="text-sm font-medium text-[#2F3E5E]">PHI & MROP</span>
-                        </a>
-                        <a href="/BUQO" class="flex items-center gap-3 px-4 py-3 hover:bg-slate-50">
-                            <img src="/images/Yoda.png" alt="BUQO" class="w-6 h-6 object-contain" />
-                            <span class="text-sm font-medium text-[#2F3E5E]">BUQO</span>
-                        </a>
-                    </div>
-                </div>
-
-                <a href="/benchmarking" class="text-sm font-semibold text-slate-500 hover:text-[#CF9E5F] transition-colors tracking-wide py-2">BENCHMARKING</a>
-            </div>
-        </div>
-
-        <div class="flex items-center gap-5">
-            <div class="hidden md:flex items-center gap-5">
-                <a href="/support_formspree" title="Contact Support" class="text-slate-400 hover:text-[#2F3E5E] transition-colors">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                </a>
-            </div>
-
-            <button id="mobile-menu-toggle" class="md:hidden p-2 text-slate-600 hover:bg-slate-100 rounded-lg">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
-            </button>
-        </div>
-    </div>
-
-    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white shadow-xl absolute w-full left-0 max-h-[85vh] overflow-y-auto">
-        <div class="flex flex-col p-4 space-y-2">
-            <a href="/" class="text-[#2F3E5E] font-semibold p-3 rounded-lg hover:bg-slate-50 hover:text-[#CF9E5F] transition-colors">HOME</a>
-
-            <details class="group">
-                <summary class="text-[#2F3E5E] font-semibold p-3 rounded-lg hover:bg-slate-50 hover:text-[#CF9E5F] transition-colors cursor-pointer flex justify-between items-center list-none [&::-webkit-details-marker]:hidden">
-                    ALGORITHMS
-                    <svg class="w-4 h-4 transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-                </summary>
-                <div class="flex flex-col pl-4 mt-1 mb-2 space-y-1 border-l-2 border-slate-100 ml-3">
-                    <a href="/R2D2" class="text-slate-600 font-medium p-3 rounded-lg hover:bg-slate-50 hover:text-[#CF9E5F] flex items-center gap-3 transition-colors">
-                        <img src="/images/R2D2.png" alt="R2D2" class="w-6 h-6 object-contain" /> R2D2
-                    </a>
-                    <a href="/AIRI" class="text-slate-600 font-medium p-3 rounded-lg hover:bg-slate-50 hover:text-[#CF9E5F] flex items-center gap-3 transition-colors">
-                        <img src="/images/Chewbacca1_rmb.png" alt="AIRI" class="w-6 h-6 object-contain" /> AIRI
-                    </a>
-                    <a href="/SARA_family" class="text-slate-600 font-medium p-3 rounded-lg hover:bg-slate-50 hover:text-[#CF9E5F] flex items-center gap-3 transition-colors">
-                        <img src="/images/Leia_uSARA_rmb.png" alt="SARA" class="w-6 h-6 object-contain" /> SARA
-                    </a>
-                    <a href="/EIRA" class="text-slate-600 font-medium p-3 rounded-lg hover:bg-slate-50 hover:text-[#CF9E5F] flex items-center gap-3 transition-colors">
-                        <img src="/images/DarthVader.png" alt="EIRA" class="w-6 h-6 object-contain" /> EIRA
-                    </a>
-                </div>
-            </details>
-
-            <details class="group">
-                <summary class="text-[#2F3E5E] font-semibold p-3 rounded-lg hover:bg-slate-50 hover:text-[#CF9E5F] transition-colors cursor-pointer flex justify-between items-center list-none [&::-webkit-details-marker]:hidden">
-                    FUNCTIONALITIES
-                    <svg class="w-4 h-4 transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-                </summary>
-                <div class="flex flex-col pl-4 mt-1 mb-2 space-y-1 border-l-2 border-slate-100 ml-3">
-                    <a href="/measurment_model" class="text-slate-600 font-medium p-3 rounded-lg hover:bg-slate-50 hover:text-[#CF9E5F] flex items-center gap-3 transition-colors">
-                        <img src="/images/falcon3.png" alt="PHI & MROP" class="w-6 h-6 object-contain" /> PHI & MROP
-                    </a>
-                    <a href="/BUQO" class="text-slate-600 font-medium p-3 rounded-lg hover:bg-slate-50 hover:text-[#CF9E5F] flex items-center gap-3 transition-colors">
-                        <img src="/images/Yoda.png" alt="BUQO" class="w-6 h-6 object-contain" /> BUQO
-                    </a>
-                </div>
-            </details>
-
-            <a href="/benchmarking" class="text-[#2F3E5E] font-semibold p-3 rounded-lg hover:bg-slate-50 hover:text-[#CF9E5F] transition-colors">BENCHMARKING</a>
-            <a href="/support_formspree" class="text-[#2F3E5E] font-semibold p-3 rounded-lg hover:bg-slate-50 hover:text-[#CF9E5F] transition-colors flex items-center gap-2">
-                CONTACT
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-            </a>
-        </div>
-    </div>
-</nav>
-
-<script>
-    const toggleButton = document.getElementById('mobile-menu-toggle');
-    const mobileMenu = document.getElementById('mobile-menu');
-
-    if (toggleButton && mobileMenu) {
-        toggleButton.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
-    }
-</script>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href={href()} aria-label="BASPLib home"><img src={href('images/logo/BASP_lib.png')} alt="BASPLib — Advancing computational imaging" width="3006" height="1141" /></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation"><span class="menu-label">Menu</span><span class="menu-lines" aria-hidden="true"><i></i><i></i></span></button>
+        <nav id="main-navigation" aria-label="Main navigation">
+          <a class="main-nav-link" href="https://basp.site.hw.ac.uk/">BASPLab Laboratory <span aria-hidden="true">↗</span></a>
+          <a class="main-nav-link" href={href()} aria-current="page" style="font-weight: bold;">BASPLib Code Library</a>
+          <a class="main-nav-link" href="https://baspfrontiers.org/">BASP Frontiers Conference <span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+      <div class="laboratory-nav-shell">
+        <nav class="container laboratory-nav" aria-label="Code library sections">
+          {libraryLinks.map(link => <a href={href(link.path)} aria-current={active(link.path) ? 'page' : undefined}>{link.label}</a>)}
+        </nav>
+      </div>
+    </header>
+    <script>
+      const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+      const header = document.querySelector<HTMLElement>('.site-header');
+      const nav = document.querySelector<HTMLElement>('#main-navigation');
+      const setMenu = (open: boolean) => {
+        toggle?.setAttribute('aria-expanded', String(open));
+        header?.classList.toggle('menu-open', open);
+        const label = toggle?.querySelector('.menu-label');
+        if (label) label.textContent = open ? 'Close' : 'Menu';
+      };
+      // The navigation stays visible without JavaScript.
+      header?.classList.add('js-navigation');
+      toggle?.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+      nav?.addEventListener('click', (event) => { if ((event.target as HTMLElement).closest('a')) setMenu(false); });
+      document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') { setMenu(false); toggle.focus(); } });
+      document.addEventListener('click', (event) => { if (!header?.contains(event.target as Node)) setMenu(false); });
+      window.matchMedia('(min-width: 1051px)').addEventListener('change', () => setMenu(false));
+    </script>
+<style>
+  .site-header { position: sticky; top: 0; z-index: 30; background: rgba(255,255,255,.97); border-bottom: 1px solid var(--line); backdrop-filter: blur(14px); }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; min-height: 98px; gap: 30px; }
+  .brand { width: 174px; flex-shrink: 0; }
+  #main-navigation { display: flex; align-items: center; gap: clamp(22px, 3vw, 42px); }
+  .main-nav-link { position: relative; display: inline-flex; gap: 12px; align-items: center; font-size: .76rem; font-weight: 550; white-space: nowrap; padding: 15px 0; color: #555e5a; }
+  .main-nav-link { gap: 16px; }
+  .main-nav-link:hover, .main-nav-link[aria-current] { color: var(--accent); }
+  .main-nav-link[aria-current]::after { content: ''; width: 4px; height: 4px; border-radius: 50%; position: absolute; bottom: 4px; left: 50%; background: var(--accent); }
+  .laboratory-nav-shell { border-top: 1px solid var(--line); background: var(--paper); }
+  .laboratory-nav { display: flex; align-items: center; gap: 8px; padding-block: 11px; overflow-x: auto; scrollbar-width: none; }
+  .laboratory-nav::-webkit-scrollbar { display: none; }
+  .laboratory-nav a { flex: 0 0 auto; padding: 9px 15px; border-radius: 999px; color: var(--muted); font-size: .78rem; line-height: 1.4; transition: background .2s, color .2s; }
+  .laboratory-nav a:hover { background: var(--soft); color: var(--ink); }
+  .laboratory-nav a[aria-current] { background: var(--ink); color: white; }
+  .menu-toggle { display: none; }
+  @media (max-width: 1050px) {
+    .header-inner { min-height: 84px; flex-wrap: wrap; gap: 0; }
+    .brand { width: 156px; margin-block: 16px; }
+    #main-navigation { flex-basis: 100%; padding: 12px 0 24px; flex-wrap: wrap; }
+    .js-navigation .menu-toggle { display: inline-flex; gap: 14px; align-items: center; border: 0; background: none; padding: 10px 0 10px 16px; font-size: .8rem; }
+    .menu-lines { display: flex; flex-direction: column; gap: 5px; }
+    .menu-lines i { width: 20px; height: 1px; background: var(--ink); transition: transform .2s; }
+    .menu-open .menu-lines i:first-child { transform: translateY(3px) rotate(45deg); }
+    .menu-open .menu-lines i:last-child { transform: translateY(-3px) rotate(-45deg); }
+    .js-navigation #main-navigation { display: none; }
+    .js-navigation.menu-open #main-navigation { display: flex; }
+  }
+  @media (max-width: 640px) {
+    .header-inner { min-height: 77px; }
+    .brand { width: 145px; }
+    #main-navigation { gap: 0; flex-direction: column; align-items: stretch; }
+    .main-nav-link { width: 100%; justify-content: space-between; padding: 12px 0; font-size: .9rem; }
+    .main-nav-link[aria-current]::after { left: auto; right: 2px; top: 50%; bottom: auto; }
+    .laboratory-nav { width: 100%; padding-inline: 20px; gap: 5px; }
+    .laboratory-nav a { padding: 8px 12px; font-size: .74rem; }
+  }
+</style>

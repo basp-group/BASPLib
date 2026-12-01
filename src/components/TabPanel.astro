@@ -1,0 +1,7 @@
+---
+interface Props { id: string; }
+const { id } = Astro.props;
+---
+<section class="tab-panel" id={id} aria-labelledby={`tab-${id}`} data-panel={id}>
+    <slot />
+</section>

@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ContentTabs from '../components/ContentTabs.astro';
+import TabPanel from '../components/TabPanel.astro';
+import R2D2 from '../components/content/R2D2.astro';
+import AIRI from '../components/content/AIRI.astro';
+import SARA from '../components/content/SARA_family.astro';
+import EIRA from '../components/content/EIRA.astro';
+const tabs = [
+    { id: 'r2d2', label: 'R2D2' },
+    { id: 'airi', label: 'AIRI' },
+    { id: 'sara', label: 'SARA' },
+    { id: 'eira', label: 'EIRA' },
+];
+---
+
+<Layout title="Imaging Algorithms | BASPLib">
+    <header class="section-heading"><span class="eyebrow">Optimisation and AI for computational imaging</span><h1>Imaging algorithms</h1></header>
+    <ContentTabs label="Imaging algorithms" tabs={tabs}>
+        <TabPanel id="r2d2"><R2D2 headingLevel="h2" animateRobot={true} /></TabPanel>
+        <TabPanel id="airi"><AIRI headingLevel="h2" /></TabPanel>
+        <TabPanel id="sara"><SARA headingLevel="h2" /></TabPanel>
+        <TabPanel id="eira"><EIRA headingLevel="h2" /></TabPanel>
+    </ContentTabs>
+</Layout>

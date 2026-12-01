@@ -1,0 +1,80 @@
+---
+interface Props {
+    label: string;
+    tabs: { id: string; label: string }[];
+}
+const { label, tabs } = Astro.props;
+---
+
+<div class="content-tabs" data-content-tabs>
+    <nav class="tab-list" aria-label={label}>
+        {tabs.map(tab => <a class="content-tab" id={`tab-${tab.id}`} href={`#${tab.id}`} data-tab={tab.id}>{tab.label}</a>)}
+    </nav>
+    <slot />
+</div>
+
+<script>
+    document.querySelectorAll<HTMLElement>('[data-content-tabs]').forEach(root => {
+        const list = root.querySelector<HTMLElement>('.tab-list');
+        const tabs = Array.from(root.querySelectorAll<HTMLAnchorElement>('[data-tab]'));
+        const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-panel]'));
+        // Without JavaScript these remain ordinary anchors to fully visible sections.
+        list?.setAttribute('role', 'tablist');
+        tabs.forEach(tab => {
+            tab.setAttribute('role', 'tab');
+            tab.setAttribute('aria-controls', tab.dataset.tab!);
+        });
+        panels.forEach(panel => {
+            panel.setAttribute('role', 'tabpanel');
+            panel.tabIndex = 0;
+        });
+        const select = (id: string, focus = false) => {
+            tabs.forEach(tab => {
+                const selected = tab.dataset.tab === id;
+                tab.setAttribute('aria-selected', String(selected));
+                tab.tabIndex = selected ? 0 : -1;
+                if (selected && focus) tab.focus();
+            });
+            panels.forEach(panel => { panel.hidden = panel.dataset.panel !== id; });
+        };
+        const syncHash = () => {
+            const id = window.location.hash.slice(1);
+            select(tabs.some(tab => tab.dataset.tab === id) ? id : tabs[0].dataset.tab!);
+        };
+        const activate = (tab: HTMLAnchorElement) => {
+            select(tab.dataset.tab!, true);
+            if (window.location.hash !== tab.hash) history.pushState(null, '', tab.hash);
+        };
+        tabs.forEach((tab, index) => {
+            tab.addEventListener('click', event => {
+                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                event.preventDefault();
+                activate(tab);
+            });
+            tab.addEventListener('keydown', event => {
+                let next = index;
+                if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+                else if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+                else if (event.key === 'Home') next = 0;
+                else if (event.key === 'End') next = tabs.length - 1;
+                else if (event.key !== ' ') return;
+                event.preventDefault();
+                activate(tabs[next]);
+            });
+        });
+        window.addEventListener('hashchange', syncHash);
+        window.addEventListener('popstate', syncHash);
+        syncHash();
+    });
+</script>
+
+<style>
+    .tab-list { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 12px; margin-bottom: 38px; border-bottom: 1px solid var(--line); scrollbar-width: thin; }
+    .content-tab { flex: 0 0 auto; padding: 12px 18px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: white; font-size: .82rem; font-weight: 600; transition: background .2s, color .2s, border-color .2s; }
+    .content-tab:hover { color: var(--ink); border-color: #a8b6ac; background: var(--soft); }
+    .content-tab[aria-selected="true"] { color: white; background: var(--ink); border-color: var(--ink); }
+    :global(.tab-panel) + :global(.tab-panel) { margin-top: 60px; }
+    :global(.tab-panel)[role="tabpanel"] { margin-top: 0; }
+    :global(.tab-panel):focus-visible { outline: 2px solid var(--accent); outline-offset: 8px; }
+    @media (max-width: 640px) { .content-tab { padding: 10px 14px; } .tab-list { margin-bottom: 30px; } }
+</style>

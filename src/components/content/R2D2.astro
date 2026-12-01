@@ -1,0 +1,252 @@
+---
+interface Props {
+    headingLevel?: 'h1' | 'h2';
+    animateRobot?: boolean;
+}
+const { headingLevel: Heading = 'h1', animateRobot = false } = Astro.props;
+---
+<div class="max-w-6xl mx-auto flex flex-col md:flex-row gap-12 items-start">
+
+        <div class="flex-1 space-y-8">
+            <header class="mb-8">
+                <Heading class="content-title text-5xl md:text-6xl font-extrabold tracking-tighter mb-4 inline-block pr-2 bg-gradient-to-r from-[#292350] via-[#432E60] to-[#CF9E5F] bg-clip-text text-transparent">
+                    R2D2
+                </Heading>
+                <h2 class="text-sm md:text-base font-bold uppercase tracking-[0.2em] text-[#6E898A] italic border-b border-slate-200 pb-4">
+                    Residual-to-Residual DNN series for high-Dynamic range imaging
+                </h2>
+            </header>
+
+            <blockquote class="border-l-4 border-[#CF9E5F] pl-6 py-3 bg-[#292350]/5 rounded-r-xl shadow-sm">
+                <p class="text-xl font-bold text-[#2F3E5E] italic">
+                    "Did you know that R2D2 is a DNN series?"
+                </p>
+            </blockquote>
+
+            <article class="space-y-6 text-lg leading-relaxed text-slate-700">
+                <p>
+                    R2D2 takes a hybrid structure between a Plug-and-Play (PnP) algorithm and a learned version of the well-know "Matching Pursuit" algorithm. Its reconstruction is
+                    formed as a series of residual images, iteratively estimated as outputs of Deep Neural Networks (DNNs) taking the previous iteration’s image estimate and associated
+                    data residual as inputs. R2D2's primary application is to solve large-scale high-resolution high-dynamic range inverse problems for RI in radio astronomy, more specifically 2D planar
+                    monochromatic intensity imaging. R2D2 provides significant acceleration of the image reconstruction process over highly iterative PnP and proximal (optimisation) algorithms, while
+                    maintaining imaging precision. It thus opens the door to ultra-fast precision imaging. Extensions have further demonstrated R2D2's applicability to other imaging settings and modalities,
+                    including spherical radio interferometric imaging (S-R2D2) and 2D magnetic resonance imaging (MRI) reconstruction.
+                </p>
+                <p>
+                    Ongoing research at <a href="https://basp-group.github.io/BASPLab/" class="font-bold text-[#CF9E5F] hover:underline">BASPLab</a> aims to further expand the scope and capabilities of R2D2. Key directions include scaling the framework to increasingly large and complex radio interferometric datasets,
+                    extending it to 3D wideband imaging, advancing its application to 3D and 4D MRI reconstruction, and developing unsupervised R2D2 approaches. Research also explores the potential of R2D2 as a cross-domain
+                    foundation model for inverse problems across multiple sensing modalities. Stay tuned!
+                </p>
+            </article>
+
+            <div class="pt-8 mt-8 border-t border-slate-200">
+                <h3 class="text-2xl font-bold text-[#2F3E5E] mb-6 flex items-center gap-3">
+                    Papers & Codes
+                    <img src="/BASPLib/images/logo/GitHub-logo2.png" alt="GitHub Logo" class="h-8 w-auto object-contain" />
+                </h3>
+
+                <div class="flex flex-wrap gap-4">
+                    <a href="/BASPLib/R2D2_RI" class="group relative flex items-center gap-3 px-8 py-3.5 bg-[#292350] border border-[#292350] text-slate-100 font-bold rounded-xl shadow-md hover:shadow-lg hover:border-[#CF9E5F] hover:text-white transition-all duration-300 hover:-translate-y-0.5 overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-r from-transparent via-[#CF9E5F]/10 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
+                        <span class="relative z-10">R2D2 RI</span>
+                        <svg class="relative z-10 w-4 h-4 transition-transform group-hover:translate-x-1 text-[#CF9E5F]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </a>
+
+                    <a href="/BASPLib/R2D2_MRI" class="group relative flex items-center gap-3 px-8 py-3.5 bg-[#292350] border border-[#292350] text-slate-100 font-bold rounded-xl shadow-md hover:shadow-lg hover:border-[#CF9E5F] hover:text-white transition-all duration-300 hover:-translate-y-0.5 overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-r from-transparent via-[#CF9E5F]/10 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
+                        <span class="relative z-10">R2D2 MRI</span>
+                        <svg class="relative z-10 w-4 h-4 transition-transform group-hover:translate-x-1 text-[#CF9E5F]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </a>
+
+                    <a href="/BASPLib/S-R2D2" class="group relative flex items-center gap-3 px-8 py-3.5 bg-[#292350] border border-[#292350] text-slate-100 font-bold rounded-xl shadow-md hover:shadow-lg hover:border-[#CF9E5F] hover:text-white transition-all duration-300 hover:-translate-y-0.5 overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-r from-transparent via-[#CF9E5F]/10 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
+                        <span class="relative z-10">S-R2D2</span>
+                        <svg class="relative z-10 w-4 h-4 transition-transform group-hover:translate-x-1 text-[#CF9E5F]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="w-full md:w-1/3 flex justify-center md:justify-end md:sticky top-32 pt-8 md:pt-0">
+            <r2d2-introduction
+                class="r2d2-stage relative block group w-48 md:w-full max-w-xs"
+                data-r2d2-entrance={animateRobot ? true : undefined}
+                data-r2d2-state={animateRobot ? 'pending' : undefined}
+            >
+                <div class="absolute -inset-4 bg-gradient-to-br from-[#2F3E5E]/10 to-[#CF9E5F]/10 rounded-full blur-2xl opacity-30 group-hover:opacity-60 transition-opacity duration-500"></div>
+
+                <div
+                    class:list={["r2d2-robot-frame relative w-full", { "r2d2-robot-frame--animated": animateRobot }]}
+                    style={animateRobot ? "--r2d2-mask: url('/BASPLib/images/R2D2.png')" : undefined}
+                >
+                    <img
+                        src="/BASPLib/images/R2D2.png"
+                        alt="R2D2 Reconstruction"
+                        width="413"
+                        height="604"
+                        class="r2d2-robot relative block w-full object-contain opacity-100"
+                    />
+                    {animateRobot && <span class="r2d2-light-sweep absolute inset-0" aria-hidden="true"></span>}
+                </div>
+            </r2d2-introduction>
+        </div>
+
+    </div>
+
+{animateRobot && <noscript><style is:global>
+    [data-r2d2-state="pending"] .r2d2-robot-frame { opacity: 1 !important; transform: none !important; }
+</style></noscript>}
+
+<script>
+    // A fresh element is initialised on each Astro page entry as well as a
+    // normal load. Watching the stationary stage also handles hidden tabs and
+    // the robot being below the fold on mobile, without moving the layout.
+    class R2D2Introduction extends HTMLElement {
+        private observer?: IntersectionObserver;
+        private controller?: AbortController;
+
+        async connectedCallback() {
+            if (!this.hasAttribute('data-r2d2-entrance') || this.dataset.r2d2State === 'done') return;
+            this.controller?.abort();
+            this.observer?.disconnect();
+            const controller = this.controller = new AbortController();
+            const { signal } = controller;
+            const frame = this.querySelector<HTMLElement>('.r2d2-robot-frame');
+            const image = this.querySelector<HTMLImageElement>('.r2d2-robot');
+            const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+            const finish = () => {
+                this.dataset.r2d2State = 'done';
+                this.observer?.disconnect();
+            };
+            if (!frame || !image || reducedMotion.matches) { finish(); return; }
+            reducedMotion.addEventListener('change', () => {
+                if (reducedMotion.matches) finish();
+            }, { signal });
+            const onEnd = (event: AnimationEvent) => {
+                if (event.target === frame) finish();
+            };
+            frame.addEventListener('animationend', onEnd, { signal });
+            frame.addEventListener('animationcancel', onEnd, { signal });
+            // Wait for the PNG before starting its short, one-off introduction.
+            try { await image.decode(); } catch { finish(); return; }
+            if (signal.aborted || this.dataset.r2d2State === 'done') return;
+            const start = () => {
+                if (this.dataset.r2d2State !== 'pending') return;
+                this.dataset.r2d2State = 'playing';
+                this.observer?.disconnect();
+            };
+            if (!('IntersectionObserver' in window)) { start(); return; }
+            this.observer = new IntersectionObserver(entries => {
+                if (entries.some(entry => entry.isIntersecting && entry.intersectionRatio >= .15)) start();
+            }, { threshold: .15 });
+            this.observer.observe(this);
+        }
+
+        disconnectedCallback() {
+            this.observer?.disconnect();
+            this.controller?.abort();
+            if (this.dataset.r2d2State === 'playing') this.dataset.r2d2State = 'done';
+        }
+    }
+    if (!customElements.get('r2d2-introduction')) customElements.define('r2d2-introduction', R2D2Introduction);
+</script>
+
+<style>
+    /* Clip only while this page's entrance is present. `clip` does not create
+       a scrolling ancestor, so the existing sticky robot column still works. */
+    :global(html:has([data-r2d2-entrance])),
+    :global(body:has([data-r2d2-entrance])) { overflow-x: clip; }
+
+    .r2d2-robot-frame--animated {
+        transform-origin: 50% 88%;
+        backface-visibility: hidden;
+    }
+
+    [data-r2d2-state="pending"] .r2d2-robot-frame--animated {
+        opacity: 0;
+    }
+
+    [data-r2d2-state="playing"] .r2d2-robot-frame--animated {
+        will-change: transform, opacity;
+        animation: r2d2-broadcast-entrance 3.3s cubic-bezier(.16, .84, .24, 1) both;
+    }
+
+    .r2d2-light-sweep {
+        z-index: 1;
+        pointer-events: none;
+        overflow: hidden;
+    }
+
+    @supports ((-webkit-mask-image: url("")) or (mask-image: url(""))) {
+        .r2d2-light-sweep {
+            -webkit-mask-image: var(--r2d2-mask);
+            mask-image: var(--r2d2-mask);
+            -webkit-mask-repeat: no-repeat;
+            mask-repeat: no-repeat;
+            -webkit-mask-position: center;
+            mask-position: center;
+            -webkit-mask-size: contain;
+            mask-size: contain;
+        }
+
+        .r2d2-light-sweep::before {
+            content: '';
+            position: absolute;
+            inset: 0 auto 0 -60%;
+            width: 60%;
+            opacity: 0;
+            background-image: linear-gradient(
+                104deg,
+                transparent 35%,
+                rgb(65 155 255 / 0) 42%,
+                rgb(77 170 255 / .22) 47%,
+                rgb(183 231 255 / .82) 50%,
+                rgb(55 139 255 / .16) 54%,
+                transparent 63%
+            );
+        }
+
+        [data-r2d2-state="playing"] .r2d2-light-sweep::before {
+            animation: r2d2-electric-sweep 1.2s ease-in-out 1.45s both;
+        }
+    }
+
+    @keyframes r2d2-broadcast-entrance {
+        0% {
+            opacity: 0;
+            transform: translate3d(calc(100vw + 120%), 0, 0) rotate(3deg);
+        }
+        8% { opacity: 1; }
+        58% { transform: translate3d(-3.4%, 0, 0) rotate(-1.25deg); }
+        72% { transform: translate3d(1.65%, 0, 0) rotate(.58deg); }
+        84% { transform: translate3d(-.65%, 0, 0) rotate(-.22deg); }
+        93% { transform: translate3d(.22%, 0, 0) rotate(.07deg); }
+        100% {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) rotate(0deg);
+        }
+    }
+
+    @keyframes r2d2-electric-sweep {
+        0% {
+            opacity: 0;
+            transform: translate3d(0, 0, 0);
+        }
+        18% { opacity: .82; }
+        78% { opacity: .62; }
+        100% {
+            opacity: 0;
+            transform: translate3d(280%, 0, 0);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        [data-r2d2-state] .r2d2-robot-frame--animated {
+            animation: none;
+            opacity: 1;
+            transform: none;
+        }
+
+        .r2d2-light-sweep { display: none; }
+    }
+</style>

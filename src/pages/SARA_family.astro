@@ -31,48 +31,59 @@ import Layout from '../layouts/Layout.astro';
                     soft data-fidelity terms. Its JointSARA variant provides functionality for joint calibration and imaging.
                     The SARA wavelet dictionary serves as a foundational component for the regularisation module across the SARA family algorithms.
                 </p>
+                <p>
+                    BUQO (Bayesian Uncertainty Quantification by Optimisation) complements the SARA family by assessing the uncertainty of local structures in reconstructed images.
+                    It applies to maximum a posteriori (MAP) estimates under a log-concave Bayesian model, helping assess confidence in features such as astrophysical sources or lesions in medical images.
+                    By relying on optimisation rather than sampling, BUQO provides a scalable approach to uncertainty quantification.
+                </p>
             </article>
 
             <div class="pt-8 mt-8 border-t border-slate-200">
                 <h3 class="text-2xl font-bold text-[#2F3E5E] mb-6 flex items-center gap-3">
                     Papers & Codes
-                    <img src="/images/logo/GitHub-logo2.png" alt="GitHub Logo" class="h-8 w-auto object-contain" />
+                    <img src="/BASPLib/images/logo/GitHub-logo2.png" alt="GitHub Logo" class="h-8 w-auto object-contain" />
                 </h3>
 
                 <div class="flex flex-wrap gap-4">
-                    <a href="/uSARA" class="group relative flex items-center gap-3 px-8 py-3.5 bg-[#292350] border border-[#292350] text-slate-100 font-bold rounded-xl shadow-md hover:shadow-lg hover:border-[#CF9E5F] hover:text-white transition-all duration-300 hover:-translate-y-0.5 overflow-hidden">
+                    <a href="/BASPLib/uSARA" class="group relative flex items-center gap-3 px-8 py-3.5 bg-[#292350] border border-[#292350] text-slate-100 font-bold rounded-xl shadow-md hover:shadow-lg hover:border-[#CF9E5F] hover:text-white transition-all duration-300 hover:-translate-y-0.5 overflow-hidden">
                         <div class="absolute inset-0 bg-gradient-to-r from-transparent via-[#CF9E5F]/10 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
                         <span class="relative z-10">uSARA</span>
                         <svg class="relative z-10 w-4 h-4 transition-transform group-hover:translate-x-1 text-[#CF9E5F]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                     </a>
 
-                    <a href="/HyperSARA" class="group relative flex items-center gap-3 px-8 py-3.5 bg-[#292350] border border-[#292350] text-slate-100 font-bold rounded-xl shadow-md hover:shadow-lg hover:border-[#CF9E5F] hover:text-white transition-all duration-300 hover:-translate-y-0.5 overflow-hidden">
+                    <a href="/BASPLib/HyperSARA" class="group relative flex items-center gap-3 px-8 py-3.5 bg-[#292350] border border-[#292350] text-slate-100 font-bold rounded-xl shadow-md hover:shadow-lg hover:border-[#CF9E5F] hover:text-white transition-all duration-300 hover:-translate-y-0.5 overflow-hidden">
                         <div class="absolute inset-0 bg-gradient-to-r from-transparent via-[#CF9E5F]/10 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
                         <span class="relative z-10">HyperSARA</span>
                         <svg class="relative z-10 w-4 h-4 transition-transform group-hover:translate-x-1 text-[#CF9E5F]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                     </a>
 
-                    <a href="/Faceted_HyperSARA" class="group relative flex items-center gap-3 px-8 py-3.5 bg-[#292350] border border-[#292350] text-slate-100 font-bold rounded-xl shadow-md hover:shadow-lg hover:border-[#CF9E5F] hover:text-white transition-all duration-300 hover:-translate-y-0.5 overflow-hidden">
+                    <a href="/BASPLib/Faceted_HyperSARA" class="group relative flex items-center gap-3 px-8 py-3.5 bg-[#292350] border border-[#292350] text-slate-100 font-bold rounded-xl shadow-md hover:shadow-lg hover:border-[#CF9E5F] hover:text-white transition-all duration-300 hover:-translate-y-0.5 overflow-hidden">
                         <div class="absolute inset-0 bg-gradient-to-r from-transparent via-[#CF9E5F]/10 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
                         <span class="relative z-10">Faceted HyperSARA</span>
                         <svg class="relative z-10 w-4 h-4 transition-transform group-hover:translate-x-1 text-[#CF9E5F]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                     </a>
 
-                    <a href="/Polarised_SARA" class="group relative flex items-center gap-3 px-8 py-3.5 bg-[#292350] border border-[#292350] text-slate-100 font-bold rounded-xl shadow-md hover:shadow-lg hover:border-[#CF9E5F] hover:text-white transition-all duration-300 hover:-translate-y-0.5 overflow-hidden">
+                    <a href="/BASPLib/Polarised_SARA" class="group relative flex items-center gap-3 px-8 py-3.5 bg-[#292350] border border-[#292350] text-slate-100 font-bold rounded-xl shadow-md hover:shadow-lg hover:border-[#CF9E5F] hover:text-white transition-all duration-300 hover:-translate-y-0.5 overflow-hidden">
                         <div class="absolute inset-0 bg-gradient-to-r from-transparent via-[#CF9E5F]/10 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
                         <span class="relative z-10">Polarised SARA</span>
                         <svg class="relative z-10 w-4 h-4 transition-transform group-hover:translate-x-1 text-[#CF9E5F]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                     </a>
 
-                    <a href="/Joint_SARA" class="group relative flex items-center gap-3 px-8 py-3.5 bg-[#292350] border border-[#292350] text-slate-100 font-bold rounded-xl shadow-md hover:shadow-lg hover:border-[#CF9E5F] hover:text-white transition-all duration-300 hover:-translate-y-0.5 overflow-hidden">
+                    <a href="/BASPLib/Joint_SARA" class="group relative flex items-center gap-3 px-8 py-3.5 bg-[#292350] border border-[#292350] text-slate-100 font-bold rounded-xl shadow-md hover:shadow-lg hover:border-[#CF9E5F] hover:text-white transition-all duration-300 hover:-translate-y-0.5 overflow-hidden">
                         <div class="absolute inset-0 bg-gradient-to-r from-transparent via-[#CF9E5F]/10 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
                         <span class="relative z-10">Joint SARA</span>
                         <svg class="relative z-10 w-4 h-4 transition-transform group-hover:translate-x-1 text-[#CF9E5F]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                     </a>
 
-                    <a href="/SARA" class="group relative flex items-center gap-3 px-8 py-3.5 bg-[#292350] border border-[#292350] text-slate-100 font-bold rounded-xl shadow-md hover:shadow-lg hover:border-[#CF9E5F] hover:text-white transition-all duration-300 hover:-translate-y-0.5 overflow-hidden">
+                    <a href="/BASPLib/SARA" class="group relative flex items-center gap-3 px-8 py-3.5 bg-[#292350] border border-[#292350] text-slate-100 font-bold rounded-xl shadow-md hover:shadow-lg hover:border-[#CF9E5F] hover:text-white transition-all duration-300 hover:-translate-y-0.5 overflow-hidden">
                         <div class="absolute inset-0 bg-gradient-to-r from-transparent via-[#CF9E5F]/10 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
                         <span class="relative z-10">SARA</span>
+                        <svg class="relative z-10 w-4 h-4 transition-transform group-hover:translate-x-1 text-[#CF9E5F]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </a>
+
+                    <a href="/BASPLib/BUQO" class="group relative flex items-center gap-3 px-8 py-3.5 bg-[#292350] border border-[#292350] text-slate-100 font-bold rounded-xl shadow-md hover:shadow-lg hover:border-[#CF9E5F] hover:text-white transition-all duration-300 hover:-translate-y-0.5 overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-r from-transparent via-[#CF9E5F]/10 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
+                        <span class="relative z-10">BUQO</span>
                         <svg class="relative z-10 w-4 h-4 transition-transform group-hover:translate-x-1 text-[#CF9E5F]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                     </a>
                 </div>
@@ -81,7 +92,7 @@ import Layout from '../layouts/Layout.astro';
             <div class="pt-8 mt-8 border-t border-slate-200">
                 <h3 class="text-2xl font-bold text-[#2F3E5E] mb-6 flex items-center gap-3">
                     SARA Dependencies
-                    <img src="/images/logo/GitHub-logo2.png" alt="GitHub Logo" class="h-8 w-auto object-contain" />
+                    <img src="/BASPLib/images/logo/GitHub-logo2.png" alt="GitHub Logo" class="h-8 w-auto object-contain" />
                 </h3>
 
                 <div class="flex flex-wrap gap-4">
@@ -98,7 +109,7 @@ import Layout from '../layouts/Layout.astro';
         <div class="w-full md:w-1/3 flex justify-center md:justify-end md:sticky top-32">
             <div class="relative group">
                 <div class="absolute -inset-4 bg-gradient-to-br from-[#2F3E5E]/10 to-[#CF9E5F]/10 rounded-full blur-2xl opacity-50 group-hover:opacity-100 transition-opacity duration-500"></div>
-                <img src="/images/Leia_uSARA_rmb.png" alt="SARA" class="relative w-64 md:w-full max-w-sm object-contain drop-shadow-2xl hover:scale-105 transition-transform duration-500" />
+                <img src="/BASPLib/images/Leia_uSARA_rmb.png" alt="SARA" class="relative w-64 md:w-full max-w-sm object-contain drop-shadow-2xl hover:scale-105 transition-transform duration-500" />
             </div>
         </div>
 

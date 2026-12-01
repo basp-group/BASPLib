@@ -4,7 +4,7 @@ import Layout from '../layouts/Layout.astro';
 
 <Layout title="Benchmarking | BASPLib">
 
-    <script is:inline src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <!--<script is:inline src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>-->
     <script is:inline id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
     <div class="max-w-5xl mx-auto space-y-12 pb-20">
@@ -64,38 +64,38 @@ import Layout from '../layouts/Layout.astro';
                 The ground-truth images are derived from four real radio images, which underwent post-processing to eliminate artefacts such as deconvolution errors and noise, and endow them
                 with high dynamic ranges.
             </p>
-            <p>
-                The considered raw radio images are the giant radio galaxies 3C353 and M106, and the radio galaxy clusters A2034 and PSZ2G165.68+44.01, sourced from NRAO Archives and LOFAR surveys [2,3,4].
-                From each radio image, 50 curated ground-truth images of size 512\(\times\)512 were generated, characterised with large dynamic ranges varying in [10<sup>3</sup>, 5\(\times\)10<sup>5</sup>].
-                Simulated radio interferometric data associated with the ground-truth images are obtained from sampling patterns of the Very Large Array (VLA), generated under a wide
-                variety of the observation settings, including total observation time, pointing direction, etc. Sampling patterns
-                combining both VLA configurations A and C were considered for a balanced Fourier coverage. The total number of points in the resulting Fourier sampling patterns ranges from 0.2M to 2M. The data are corrupted with additive Gaussian noise with mean 0 and a standard deviation commensurate of the dynamic range of the corresponding ground truth images.
-            </p>
-            <p>
-                The simulated data are such that the spatial bandwidth of the Fourier sampling is fixed to 2/3 of
-                the spatial Fourier bandwidth of the ground-truth images. Under these considerations, the
-                testbed comprises 200 unique inverse problems. During imaging, the Briggs weighting scheme was applied to the
-                data  (also injected into the measurement operator) to enhance the effective resolution of
-                the reconstructions, where the Briggs parameter was uniformly randomised between \(-1\) and \(1\),
-                with lower values approaching uniform weighting, and higher values approaching natural weighting.
-                The pixel resolution of the dirty images was also randomly chosen to reflect a super-resolution factor
-                during imaging in the range \([1.5, 2.5]\).
-            </p>
+            <!--<p>-->
+            <!--    The considered raw radio images are the giant radio galaxies 3C353 and M106, and the radio galaxy clusters A2034 and PSZ2G165.68+44.01, sourced from NRAO Archives and LOFAR surveys [2,3,4].-->
+            <!--    From each radio image, 50 curated ground-truth images of size 512\(\times\)512 were generated, characterised with large dynamic ranges varying in [10<sup>3</sup>, 5\(\times\)10<sup>5</sup>].-->
+            <!--    Simulated radio interferometric data associated with the ground-truth images are obtained from sampling patterns of the Very Large Array (VLA), generated under a wide-->
+            <!--    variety of the observation settings, including total observation time, pointing direction, etc. Sampling patterns-->
+            <!--    combining both VLA configurations A and C were considered for a balanced Fourier coverage. The total number of points in the resulting Fourier sampling patterns ranges from 0.2M to 2M. The data are corrupted with additive Gaussian noise with mean 0 and a standard deviation commensurate of the dynamic range of the corresponding ground truth images.-->
+            <!--</p>-->
+            <!--<p>-->
+            <!--    The simulated data are such that the spatial bandwidth of the Fourier sampling is fixed to 2/3 of-->
+            <!--    the spatial Fourier bandwidth of the ground-truth images. Under these considerations, the-->
+            <!--    testbed comprises 200 unique inverse problems. During imaging, the Briggs weighting scheme was applied to the-->
+            <!--    data  (also injected into the measurement operator) to enhance the effective resolution of-->
+            <!--    the reconstructions, where the Briggs parameter was uniformly randomised between \(-1\) and \(1\),-->
+            <!--    with lower values approaching uniform weighting, and higher values approaching natural weighting.-->
+            <!--    The pixel resolution of the dirty images was also randomly chosen to reflect a super-resolution factor-->
+            <!--    during imaging in the range \([1.5, 2.5]\).-->
+            <!--</p>-->
             <p>
                 Detailed information on the testbed can be found in [1]. The code utilised to generate a wide variety of sampling patterns and corresponding RI data is part of the <a href="https://basp-group.github.io/BASPLib/UTILS.html" class="text-[#CF9E5F] font-bold hover:underline">utilities</a> offered by <a href="#" class="font-bold text-[#CF9E5F] hover:underline">BASPLib</a>.
             </p>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 my-8 image-gallery">
                 <figure class="bg-slate-50 p-4 rounded-xl shadow-sm border border-slate-200">
-                    <img src="/images/GT/M106_GT.png" alt="M106 Ground Truth" class="w-full rounded shadow hover:scale-105 transition-transform duration-300 cursor-pointer" />
+                    <img src="/BASPLib/images/GT/M106_GT.png" alt="M106 Ground Truth" class="w-full rounded shadow hover:scale-105 transition-transform duration-300 cursor-pointer" />
                     <figcaption class="text-sm text-center text-slate-500 mt-3 font-medium">Ground truth image derived from M106<br />Dynamic range: 387,203</figcaption>
                 </figure>
                 <figure class="bg-slate-50 p-4 rounded-xl shadow-sm border border-slate-200">
-                    <img src="/images/GT/uv_id_80297.png" alt="VLA sampling pattern" class="w-full rounded shadow hover:scale-105 transition-transform duration-300 cursor-pointer" />
+                    <img src="/BASPLib/images/GT/uv_id_80297.png" alt="VLA sampling pattern" class="w-full rounded shadow hover:scale-105 transition-transform duration-300 cursor-pointer" />
                     <figcaption class="text-sm text-center text-slate-500 mt-3 font-medium">VLA sampling pattern</figcaption>
                 </figure>
                 <figure class="bg-slate-50 p-4 rounded-xl shadow-sm border border-slate-200">
-                    <img src="/images/GT/M106_dirty.png" alt="Dirty image" class="w-full rounded shadow hover:scale-105 transition-transform duration-300 cursor-pointer" />
+                    <img src="/BASPLib/images/GT/M106_dirty.png" alt="Dirty image" class="w-full rounded shadow hover:scale-105 transition-transform duration-300 cursor-pointer" />
                     <figcaption class="text-sm text-center text-slate-500 mt-3 font-medium">Dirty image \(\boldsymbol&#123;x&#125;_&#123;\textrm&#123;d&#125;&#125;\)</figcaption>
                 </figure>
             </div>
@@ -301,35 +301,35 @@ import Layout from '../layouts/Layout.astro';
             <strong class="text-[#292350] block mt-8 mb-4">Estimated model images:</strong>
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4 image-gallery">
                 <figure class="bg-slate-50 p-2 rounded-xl shadow-sm border border-slate-200">
-                    <img src="/images/reconstructions_basplib/GT.png" alt="Ground truth (derived from 3c353)" class="w-full rounded cursor-pointer hover:scale-105 transition-transform" />
+                    <img src="/BASPLib/images/reconstructions_basplib/GT.png" alt="Ground truth (derived from 3c353)" class="w-full rounded cursor-pointer hover:scale-105 transition-transform" />
                     <figcaption class="text-xs text-center text-slate-500 mt-2">Ground truth (derived from 3c353)</figcaption>
                 </figure>
                 <figure class="bg-slate-50 p-2 rounded-xl shadow-sm border border-slate-200">
-                    <img src="/images/reconstructions_basplib/clean_rec.png" alt="CLEAN (SNR:14.92 - logSNR:12.16) dB" class="w-full rounded cursor-pointer hover:scale-105 transition-transform" />
+                    <img src="/BASPLib/images/reconstructions_basplib/clean_rec.png" alt="CLEAN (SNR:14.92 - logSNR:12.16) dB" class="w-full rounded cursor-pointer hover:scale-105 transition-transform" />
                     <figcaption class="text-xs text-center text-slate-500 mt-2">CLEAN (SNR:14.92 - logSNR:12.16) dB</figcaption>
                 </figure>
                 <figure class="bg-slate-50 p-2 rounded-xl shadow-sm border border-slate-200">
-                    <img src="/images/reconstructions_basplib/uSARA_rec.png" alt="uSARA (SNR:30.04 - logSNR:26.22) dB" class="w-full rounded cursor-pointer hover:scale-105 transition-transform" />
+                    <img src="/BASPLib/images/reconstructions_basplib/uSARA_rec.png" alt="uSARA (SNR:30.04 - logSNR:26.22) dB" class="w-full rounded cursor-pointer hover:scale-105 transition-transform" />
                     <figcaption class="text-xs text-center text-slate-500 mt-2">uSARA (SNR:30.04 - logSNR:26.22) dB</figcaption>
                 </figure>
                 <figure class="bg-slate-50 p-2 rounded-xl shadow-sm border border-slate-200">
-                    <img src="/images/reconstructions_basplib/AIRI_rec.png" alt="AIRI (SNR:35.60 - logSNR:29.84) dB" class="w-full rounded cursor-pointer hover:scale-105 transition-transform" />
+                    <img src="/BASPLib/images/reconstructions_basplib/AIRI_rec.png" alt="AIRI (SNR:35.60 - logSNR:29.84) dB" class="w-full rounded cursor-pointer hover:scale-105 transition-transform" />
                     <figcaption class="text-xs text-center text-slate-500 mt-2">AIRI (SNR:35.60 - logSNR:29.84) dB</figcaption>
                 </figure>
                 <figure class="bg-slate-50 p-2 rounded-xl shadow-sm border border-slate-200">
-                    <img src="/images/reconstructions_basplib/R2D2_unet_rec1.png" alt="U-Net (SNR:18.49 - logSNR:6.25) dB" class="w-full rounded cursor-pointer hover:scale-105 transition-transform" />
+                    <img src="/BASPLib/images/reconstructions_basplib/R2D2_unet_rec1.png" alt="U-Net (SNR:18.49 - logSNR:6.25) dB" class="w-full rounded cursor-pointer hover:scale-105 transition-transform" />
                     <figcaption class="text-xs text-center text-slate-500 mt-2">U-Net (SNR:18.49 - logSNR:6.25) dB</figcaption>
                 </figure>
                 <figure class="bg-slate-50 p-2 rounded-xl shadow-sm border border-slate-200">
-                    <img src="/images/reconstructions_basplib/R2D2_uwdsr_rec1.png" alt="U-WDSR (SNR:15.76 - logSNR:5.64) dB" class="w-full rounded cursor-pointer hover:scale-105 transition-transform" />
+                    <img src="/BASPLib/images/reconstructions_basplib/R2D2_uwdsr_rec1.png" alt="U-WDSR (SNR:15.76 - logSNR:5.64) dB" class="w-full rounded cursor-pointer hover:scale-105 transition-transform" />
                     <figcaption class="text-xs text-center text-slate-500 mt-2">U-WDSR (SNR:15.76 - logSNR:5.64) dB</figcaption>
                 </figure>
                 <figure class="bg-slate-50 p-2 rounded-xl shadow-sm border border-slate-200">
-                    <img src="/images/reconstructions_basplib/R2D2_unet_rec.png" alt="R2D2 A1 (SNR:37.45 - logSNR:29.85) dB" class="w-full rounded cursor-pointer hover:scale-105 transition-transform" />
+                    <img src="/BASPLib/images/reconstructions_basplib/R2D2_unet_rec.png" alt="R2D2 A1 (SNR:37.45 - logSNR:29.85) dB" class="w-full rounded cursor-pointer hover:scale-105 transition-transform" />
                     <figcaption class="text-xs text-center text-slate-500 mt-2">R2D2<sub>\(&#123;\mathcal&#123;A&#125;_1,\mathcal&#123;T&#125;_2&#125;\)</sub> (SNR:37.45 - logSNR:29.85) dB</figcaption>
                 </figure>
                 <figure class="bg-slate-50 p-2 rounded-xl shadow-sm border border-slate-200">
-                    <img src="/images/reconstructions_basplib/R2D2_uwdsr_rec.png" alt="R2D2 A2 (SNR:37.86 - logSNR:33.08) dB" class="w-full rounded cursor-pointer hover:scale-105 transition-transform" />
+                    <img src="/BASPLib/images/reconstructions_basplib/R2D2_uwdsr_rec.png" alt="R2D2 A2 (SNR:37.86 - logSNR:33.08) dB" class="w-full rounded cursor-pointer hover:scale-105 transition-transform" />
                     <figcaption class="text-xs text-center text-slate-500 mt-2">R2D2<sub>\(&#123;\mathcal&#123;A&#125;_2,\mathcal&#123;T&#125;_2&#125;\)</sub> (SNR:37.86 - logSNR:33.08) dB</figcaption>
                 </figure>
             </div>
@@ -337,35 +337,35 @@ import Layout from '../layouts/Layout.astro';
             <strong class="text-[#292350] block mt-10 mb-4">Residual dirty images:</strong>
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4 image-gallery">
                 <figure class="bg-slate-50 p-2 rounded-xl shadow-sm border border-slate-200">
-                    <img src="/images/reconstructions_basplib/dirty.png" alt="Dirty image" class="w-full rounded cursor-pointer hover:scale-105 transition-transform" />
+                    <img src="/BASPLib/images/reconstructions_basplib/dirty.png" alt="Dirty image" class="w-full rounded cursor-pointer hover:scale-105 transition-transform" />
                     <figcaption class="text-xs text-center text-slate-500 mt-2">Dirty image</figcaption>
                 </figure>
                 <figure class="bg-slate-50 p-2 rounded-xl shadow-sm border border-slate-200">
-                    <img src="/images/reconstructions_basplib/clean_res.png" alt="CLEAN (RDR: 30.62e-4)" class="w-full rounded cursor-pointer hover:scale-105 transition-transform" />
+                    <img src="/BASPLib/images/reconstructions_basplib/clean_res.png" alt="CLEAN (RDR: 30.62e-4)" class="w-full rounded cursor-pointer hover:scale-105 transition-transform" />
                     <figcaption class="text-xs text-center text-slate-500 mt-2">CLEAN (RDR: 30.62e-4)</figcaption>
                 </figure>
                 <figure class="bg-slate-50 p-2 rounded-xl shadow-sm border border-slate-200">
-                    <img src="/images/reconstructions_basplib/uSARA_res.png" alt="uSARA (RDR: 10.84e-4)" class="w-full rounded cursor-pointer hover:scale-105 transition-transform" />
+                    <img src="/BASPLib/images/reconstructions_basplib/uSARA_res.png" alt="uSARA (RDR: 10.84e-4)" class="w-full rounded cursor-pointer hover:scale-105 transition-transform" />
                     <figcaption class="text-xs text-center text-slate-500 mt-2">uSARA (RDR: 10.84e-4)</figcaption>
                 </figure>
                 <figure class="bg-slate-50 p-2 rounded-xl shadow-sm border border-slate-200">
-                    <img src="/images/reconstructions_basplib/AIRI_res.png" alt="AIRI (RDR: 14.09e-4)" class="w-full rounded cursor-pointer hover:scale-105 transition-transform" />
+                    <img src="/BASPLib/images/reconstructions_basplib/AIRI_res.png" alt="AIRI (RDR: 14.09e-4)" class="w-full rounded cursor-pointer hover:scale-105 transition-transform" />
                     <figcaption class="text-xs text-center text-slate-500 mt-2">AIRI (RDR: 14.09e-4)</figcaption>
                 </figure>
                 <figure class="bg-slate-50 p-2 rounded-xl shadow-sm border border-slate-200">
-                    <img src="/images/reconstructions_basplib/R2D2_unet_res1.png" alt="U-Net (RDR: 1.1e-1)" class="w-full rounded cursor-pointer hover:scale-105 transition-transform" />
+                    <img src="/BASPLib/images/reconstructions_basplib/R2D2_unet_res1.png" alt="U-Net (RDR: 1.1e-1)" class="w-full rounded cursor-pointer hover:scale-105 transition-transform" />
                     <figcaption class="text-xs text-center text-slate-500 mt-2">U-Net (RDR: 1.1e-1)</figcaption>
                 </figure>
                 <figure class="bg-slate-50 p-2 rounded-xl shadow-sm border border-slate-200">
-                    <img src="/images/reconstructions_basplib/R2D2_uwdsr_res1.png" alt="U-WDSR (RDR: 1.5e-1)" class="w-full rounded cursor-pointer hover:scale-105 transition-transform" />
+                    <img src="/BASPLib/images/reconstructions_basplib/R2D2_uwdsr_res1.png" alt="U-WDSR (RDR: 1.5e-1)" class="w-full rounded cursor-pointer hover:scale-105 transition-transform" />
                     <figcaption class="text-xs text-center text-slate-500 mt-2">U-WDSR (RDR: 1.5e-1)</figcaption>
                 </figure>
                 <figure class="bg-slate-50 p-2 rounded-xl shadow-sm border border-slate-200">
-                    <img src="/images/reconstructions_basplib/R2D2_unet_res.png" alt="R2D2 A1 (RDR: 12.92e-4)" class="w-full rounded cursor-pointer hover:scale-105 transition-transform" />
+                    <img src="/BASPLib/images/reconstructions_basplib/R2D2_unet_res.png" alt="R2D2 A1 (RDR: 12.92e-4)" class="w-full rounded cursor-pointer hover:scale-105 transition-transform" />
                     <figcaption class="text-xs text-center text-slate-500 mt-2">R2D2<sub>\(&#123;\mathcal&#123;A&#125;_1,\mathcal&#123;T&#125;_2&#125;\)</sub> (RDR: 12.92e-4)</figcaption>
                 </figure>
                 <figure class="bg-slate-50 p-2 rounded-xl shadow-sm border border-slate-200">
-                    <img src="/images/reconstructions_basplib/R2D2_uwdsr_res.png" alt="R2D2 A2 (RDR: 10.93e-4)" class="w-full rounded cursor-pointer hover:scale-105 transition-transform" />
+                    <img src="/BASPLib/images/reconstructions_basplib/R2D2_uwdsr_res.png" alt="R2D2 A2 (RDR: 10.93e-4)" class="w-full rounded cursor-pointer hover:scale-105 transition-transform" />
                     <figcaption class="text-xs text-center text-slate-500 mt-2">R2D2<sub>\(&#123;\mathcal&#123;A&#125;_2,\mathcal&#123;T&#125;_2&#125;\)</sub> (RDR: 10.93e-4)</figcaption>
                 </figure>
             </div>

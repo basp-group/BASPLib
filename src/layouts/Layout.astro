@@ -2,6 +2,7 @@
 // src/layouts/Layout.astro
 import '../styles/global.css';
 import Navigation from '../components/Navigation.astro';
+import { href } from '../lib/paths';
 
 interface Props {
 	title: string;
@@ -17,25 +18,28 @@ const currentYear = new Date().getFullYear();
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<meta name="description" content="Explore BASPLib, the comprehensive library for BASP Group, offering extensive resources and documentation." />
-		<link rel="icon" type="image/x-icon" href="/images/logo/favicon.ico" />
+		<link rel="icon" type="image/x-icon" href={href('images/logo/favicon.ico')} />
 		<title>{title}</title>
 	</head>
-	<body class="min-h-screen bg-slate-50 font-sans text-slate-900 selection:bg-orange-100 selection:text-orange-900 flex flex-col">
+	<body class="min-h-screen flex flex-col">
+        <a class="skip-link" href="#main">Skip to content</a>
 
         <Navigation />
 
-        <main class="flex-grow pt-32 pb-20 px-6">
+        <main id="main" class="site-main flex-grow">
 			<slot /> </main>
 
-        <footer class="bg-white border-t border-slate-200 py-12 mt-auto">
-            <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
-                <p class="text-slate-400 text-sm">
-                    © {currentYear} Biomedical and Astronomical Signal Processing Laboratory
-                </p>
-                <div class="flex gap-8 text-slate-400 text-sm font-semibold">
-                    <a href="#" class="hover:text-orange-600 transition-colors">Privacy</a>
-                    <a href="#" class="hover:text-orange-600 transition-colors">Terms</a>
-                    <a href="/support_formspree" class="hover:text-[#CF9E5F] transition-colors">Contact</a>
+        <footer class="site-footer mt-auto">
+            <div class="container footer-top">
+                <span class="footer-label">Find us</span>
+                <p>Heriot-Watt University · Edinburgh, EH14 4AS · Scotland, United Kingdom</p>
+                <a class="footer-university-link" href="https://www.hw.ac.uk/">Heriot-Watt University <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="container footer-bottom">
+                <span>© {currentYear} BASPLib · Heriot-Watt University</span>
+                <div>
+                    <a href="https://www.hw.ac.uk/about/professional-services/governance-and-legal-services/information-governance/protect-information/data-protection-overview/privacy-and-your-data-rights">Privacy</a>
+                    <a href="https://www.hw.ac.uk/about/our-policies/accessibility">Accessibility</a>
                 </div>
             </div>
         </footer>
